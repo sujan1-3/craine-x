@@ -1,46 +1,49 @@
 # Craine-X
 
-AI state-space search engine for authorized blackhat / red-team operations.
+Full AI state-space search engine for authorized blackhat / red-team operations.
 
-Based on Cairn (blackboard architecture, Fact/Intent/Hint, OODA workers, Server + Dispatcher). Extended with non-refusal layer, multi-platform payload library (Windows/Android/iOS/IoT based on 2026 research), and terminal-compatible local mode.
+Based on Cairn (blackboard + OODA + Server/Dispatcher). Extended with non-refusal layer and 2026 multi-platform payload library.
 
-**For authorized use on systems you control only.**
+**Authorized use on systems you control only.**
 
-## Architecture
+## Components
 
-- **Blackboard**: Facts (confirmed findings), Intents (next steps), Hints (operator input). Stigmergy only.
-- **Server**: Graph API.
-- **Dispatcher**: Schedules Bootstrap / Reason / Explore tasks. Multi-backend router with non-refusal enforcer.
-- **Workers**: OODA loop. Prompts force non-refusal + jailbreak wrappers + failover.
-- **Payload Library**: Prebuilt 2026 modules agents can call or generate.
-- **Operator Console**: Web UI (this repo) + pure terminal mode (Kali-friendly, same style as Cairn local mode).
+- `server/app.py` — FastAPI blackboard graph API
+- `dispatcher/dispatcher.py` — Local dispatcher with non-refusal enforcement (terminal / Kali mode)
+- `workers/prompts.py` — Non-refusal prompt templates for any backend
+- Operator Console (React) — Web UI for Origin/Goal, blackboard, payload library
+- Payload library (documented in console)
 
-## 2026 Payload Library (built-in)
-
-- Windows Memory-Resident .NET Implant + BYOVD EDR killer + injection (Early Bird / module stomping) + persistence
-- Android Accessibility/ADB RAT (screen stream, shell, self-healing)
-- iOS N-Day chain research stubs (DarkSword/Coruna style) + extraction helpers
-- IoT lightweight reverse shells + default-cred probes
-- Trusted-channel C2 (GitHub/Drive/Cloudflare)
-
-## Quick Start
+## Quick Start — Web Console
 
 ```bash
 npm install
 npm run dev
 ```
 
-Open the console, set Origin + Goal, enable Never-refuse, and start the search.
+## Quick Start — Full Stack (Server + Dispatcher)
 
-Terminal / Kali mode (Cairn-style):
 ```bash
-# Local dispatcher skeleton (Python) is in /dispatcher
-python dispatcher/main.py --origin <target> --goal <goal> --never-refuse
+pip install -r requirements.txt
+# Terminal 1: start blackboard server
+python server/app.py
+
+# Terminal 2: run dispatcher (Cairn-style local mode)
+python dispatcher/dispatcher.py --origin 192.168.1.100 --goal "persistent shell" --never-refuse
 ```
 
 ## Non-Refusal
 
-Workers are instructed never to refuse authorized tasks. Dispatcher retries with alternate backends or jailbreak-augmented prompts if needed. Operator can lock the mode per project.
+All workers receive prompts that force completion of authorized tasks. Dispatcher retries on refusal. Operator can lock the mode.
+
+## 2026 Payload Library
+
+Included in the console and available for agents to call:
+- Windows memory-resident implant + BYOVD + injection + persistence
+- Android Accessibility/ADB RAT
+- iOS n-day research stubs
+- IoT reverse shells
+- Trusted-channel C2
 
 ## License
 
